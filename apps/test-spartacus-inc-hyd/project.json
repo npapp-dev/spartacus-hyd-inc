@@ -73,6 +73,11 @@
         "noSsr": {
           "ssr": false,
           "prerender": false
+        },
+        "production-no-opt": {
+          "outputHashing": "all",
+          "optimization": false,
+          "sourceMap": true
         }
       },
       "defaultConfiguration": "production"

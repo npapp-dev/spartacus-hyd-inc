@@ -23,7 +23,12 @@
           }
         ],
         "styles": ["apps/cart-demo/src/styles.scss"],
-        "scripts": []
+        "scripts": [],
+        "server": "apps/cart-demo/src/main.server.ts",
+        "prerender": false,
+        "ssr": {
+          "entry": "apps/cart-demo/src/server.ts"
+        }
       },
       "configurations": {
         "production": {
@@ -45,6 +50,15 @@
           "optimization": false,
           "extractLicenses": false,
           "sourceMap": true
+        },
+        "production-no-opt": {
+          "outputHashing": "all",
+          "optimization": false,
+          "sourceMap": true
+        },
+        "noSsr": {
+          "ssr": false,
+          "prerender": false
         }
       },
       "defaultConfiguration": "production"
@@ -54,13 +68,20 @@
       "executor": "@angular-devkit/build-angular:dev-server",
       "configurations": {
         "production": {
-          "buildTarget": "cart-demo:build:production"
+          "buildTarget": "cart-demo:build:production,noSsr"
         },
         "development": {
-          "buildTarget": "cart-demo:build:development"
+          "buildTarget": "cart-demo:build:development,noSsr"
         }
       },
       "defaultConfiguration": "development"
+    },
+    "serve:ssr": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node dist/apps/cart-demo/server/server.mjs",
+        "dependsOn": ["build"]
+      }
     },
     "extract-i18n": {
       "executor": "@angular-devkit/build-angular:extract-i18n",

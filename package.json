@@ -2,7 +2,11 @@
   "name": "@spartacus-hyd-inc/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "build:all": "nx run-many --target=build --configuration=production-no-opt --projects=test-spartacus-inc-hyd,cart-demo,spartacus-cart-utils",
+    "serve:ssr:test-spartacus-inc-hyd": "nx serve:ssr test-spartacus-inc-hyd",
+    "serve:ssr:cart-demo": "nx serve:ssr cart-demo"
+  },
   "private": true,
   "dependencies": {
     "@angular/common": "^19.2.15",

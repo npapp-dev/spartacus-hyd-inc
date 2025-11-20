@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule, provideClientHydration, withEventReplay, withNoHttpTransferCache } from '@angular/platform-browser';
+import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { provideHttpClient, withFetch, withInterceptorsFromDi } from '@angular/common/http';
 import { EffectsModule } from '@ngrx/effects';
@@ -15,11 +16,13 @@ import { AppComponent } from './app.component';
 import { appRoutes } from './app.routes';
 import { NxWelcomeComponent } from './nx-welcome.component';
 import { SpartacusCartUtilsModule } from '@spartacus-hyd-inc/spartacus-cart-utils';
+import { CartHydrationDemoComponent } from './cart-hydration-demo/cart-hydration-demo.component';
 
 @NgModule({
-  declarations: [AppComponent, NxWelcomeComponent],
+  declarations: [AppComponent, NxWelcomeComponent, CartHydrationDemoComponent],
   imports: [
     BrowserModule,
+    CommonModule,
     RouterModule.forRoot(appRoutes),
     StoreModule.forRoot({}),
     EffectsModule.forRoot([]),
